@@ -52,6 +52,7 @@ internal fun ToolbarExpandButton(
     IconButton(
         onClick = onClick,
         modifier = modifier
+            .size(24.dp)
             .background(
                 color = if (isExpanded) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
@@ -80,6 +81,7 @@ internal fun AnimatedToolbarButton(modifier: Modifier, button: ToolbarButton) {
         onClick = button.onClick ?: {},
         enabled = button.isEnabled,
         modifier = modifier
+            .size(24.dp)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .background(color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f), shape = CircleShape)
     ) {
@@ -104,11 +106,13 @@ internal fun PopupToolbarButton(
         IconButton(
             onClick = { isPopupOpen = !isPopupOpen },
             enabled = button.isEnabled,
-            modifier = Modifier.background(
-                color = if (isPopupOpen) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
-                shape = CircleShape
-            )
+            modifier = Modifier
+                .size(24.dp)
+                .background(
+                    color = if (isPopupOpen) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                    shape = CircleShape
+                )
         ) {
             button.iconContent?.invoke()
                 ?: Icon(
