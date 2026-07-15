@@ -19,6 +19,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.shezik.drawanywhere.DrawViewModel
@@ -37,7 +38,6 @@ fun DrawToolbar(
     val canUndo by viewModel.canUndo.collectAsState()
     val canRedo by viewModel.canRedo.collectAsState()
     val canClearCanvas by viewModel.canClearCanvas.collectAsState()
-    val lockMode by viewModel.lockMode.collectAsState()
 
     val haptics = LocalHapticFeedback.current
     val hScrollState = rememberScrollState()
@@ -63,8 +63,6 @@ fun DrawToolbar(
         onChangeVisibleOnStart = viewModel::setVisibleOnStart,
         fingerDrawingEnabled = uiState.fingerDrawingEnabled,
         onChangeFingerDrawingEnabled = viewModel::setFingerDrawingEnabled,
-        onCycleLockMode = viewModel::cycleLockMode,
-        lockMode = lockMode,
         onQuitApplication = viewModel::quitApplication
     ).associateBy { it.id }
 
@@ -155,7 +153,7 @@ internal fun ToolbarButtonsContainer(
                 AnimatedVisibility(visible,
                     enter = fadeIn(tween(300)) + scaleIn(tween(300), initialScale = 0.5f),
                     exit = fadeOut(tween(300)) + scaleOut(tween(300), targetScale = 0.5f)
-                ) { RenderButton(btn, popupAlignment) }
+                ) { Box(Modifier.graphicsLayer { alpha = 0.5f }) { RenderButton(btn, popupAlignment) } }
             }
         }
         AnimatedVisibility(isExpandButtonVisible,

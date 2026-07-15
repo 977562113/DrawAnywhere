@@ -59,10 +59,10 @@ data class UiState(
     val secondDrawerOpen: Boolean = false,
 
     val firstDrawerButtons: Set<String> = setOf(
-        "undo", "clear", "tool_controls", "color_picker", "zoom_lock"
+        "undo", "clear", "tool_controls", "color_picker", "passthrough"
     ),
     val secondDrawerButtons: Set<String> = setOf(
-        "passthrough", "redo", "settings"
+        "redo", "settings"
     ),
     val secondDrawerPinnedButtons: Set<String> = emptySet()
 ) {
