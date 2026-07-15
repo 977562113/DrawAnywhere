@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.CropSquare
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.shezik.drawanywhere.R
@@ -13,6 +14,8 @@ import com.shezik.drawanywhere.drawing.EdgeHitTester
 import com.shezik.drawanywhere.drawing.FreehandTool
 import com.shezik.drawanywhere.drawing.HitTester
 import com.shezik.drawanywhere.drawing.LaserRenderer
+import com.shezik.drawanywhere.drawing.LineRenderer
+import com.shezik.drawanywhere.drawing.LineTool
 import com.shezik.drawanywhere.drawing.OvalRenderer
 import com.shezik.drawanywhere.drawing.PenRenderer
 import com.shezik.drawanywhere.drawing.PixelEraserTool
@@ -33,6 +36,7 @@ enum class PenType(
     val ttlMs: Long? = null,
     val isEraser: Boolean = false,
 ) {
+    Line(R.string.line, Icons.AutoMirrored.Filled.ShowChart, LineRenderer, SegmentHitTester),
     Pen(R.string.pen, Icons.Default.Edit, PenRenderer, SegmentHitTester),
     Laser(R.string.laser, Icons.Default.FlashOn, LaserRenderer, SegmentHitTester, ttlMs = 3_000L),
     Rectangle(R.string.rectangle, Icons.Default.CropSquare, RectRenderer, EdgeHitTester),
@@ -45,14 +49,15 @@ enum class PenType(
     fun createTool(ctx: ToolContext): StrokeTool = when (this) {
         Pen, Laser -> FreehandTool(ctx)
         Rectangle, Ellipse -> ShapeTool(ctx)
+        Line -> LineTool(ctx)
         StrokeEraser -> StrokeEraserTool(ctx)
         PixelEraser -> PixelEraserTool(ctx)
     }
 }
 
 data class PenConfig(
-    val penType: PenType = PenType.Pen,
+    val penType: PenType = PenType.Line,
     val color: Color = Color.Red,
-    val width: Float = 5f,
+    val width: Float = 2f,
     val alpha: Float = 1f
 )

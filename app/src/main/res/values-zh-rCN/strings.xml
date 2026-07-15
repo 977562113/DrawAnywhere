@@ -8,6 +8,7 @@
     <string name="collapse_toolbar">收起工具栏</string>
     <string name="expand_toolbar">展开工具栏</string>
     <string name="tools">工具</string>
+    <string name="line">直线</string>
     <string name="pen">笔</string>
     <string name="rectangle">矩形</string>
     <string name="ellipse">椭圆</string>

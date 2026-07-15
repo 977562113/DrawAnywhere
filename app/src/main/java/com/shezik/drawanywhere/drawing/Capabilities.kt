@@ -58,6 +58,15 @@ object OvalRenderer : Renderer {
     }
 }
 
+object LineRenderer : Renderer {
+    override fun render(stroke: Stroke, canvas: Canvas, paint: Paint, now: Long) {
+        val pts = stroke.points
+        if (pts.size < 2) return
+        val (p0, p1) = pts[0] to pts[1]
+        canvas.drawLine(p0.x, p0.y, p1.x, p1.y, paint)
+    }
+}
+
 object LaserRenderer : Renderer {
     /** Fraction of TTL before fade begins. */
     private const val FADE_START = 0.7f

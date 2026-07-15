@@ -53,7 +53,7 @@ class PreferencesPersistenceTest {
 
         assertTrue(state.canvasVisible)
         assertFalse(state.canvasPassthrough)
-        assertEquals(PenType.Pen, state.currentPenType)
+        assertEquals(PenType.Line, state.currentPenType)
         assertEquals(ToolbarOrientation.HORIZONTAL, state.toolbarOrientation)
     }
 }

@@ -66,8 +66,13 @@ class RendererMappingTest {
     }
 
     @Test
+    fun lineUsesLineRenderer() {
+        assertSame(LineRenderer, PenType.Line.renderer)
+    }
+
+    @Test
     fun permanentTypesHaveNullTtl() {
-        val permanent = listOf(PenType.Pen, PenType.Rectangle, PenType.Ellipse,
+        val permanent = listOf(PenType.Line, PenType.Pen, PenType.Rectangle, PenType.Ellipse,
             PenType.StrokeEraser, PenType.PixelEraser)
         for (type in permanent) {
             assertNull("${type.name}.ttlMs should be null", type.ttlMs)
@@ -79,6 +84,7 @@ class RendererMappingTest {
     fun freehandTypesUseSegmentHitTester() {
         assertEquals(SegmentHitTester, PenType.Pen.hitTester)
         assertEquals(SegmentHitTester, PenType.Laser.hitTester)
+        assertEquals(SegmentHitTester, PenType.Line.hitTester)
     }
 
     @Test

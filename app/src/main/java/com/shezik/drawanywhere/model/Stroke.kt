@@ -15,7 +15,7 @@ data class Stroke(
     val color: Color,
     val width: Float,
     val alpha: Float,
-    val penType: PenType = PenType.Pen,
+    val penType: PenType = PenType.Line,
     val createdAt: Long = System.currentTimeMillis(),
     var modifiedAt: Long = createdAt,
 ) {

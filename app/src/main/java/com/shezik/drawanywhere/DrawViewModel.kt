@@ -51,7 +51,7 @@ data class UiState(
     val fingerDrawingEnabled: Boolean = true,
     val recentColors: List<Color> = emptyList(),
 
-    val currentPenType: PenType = PenType.Pen,
+    val currentPenType: PenType = PenType.Line,
     val penConfigs: Map<PenType, PenConfig> = defaultPenConfigs(),
 
     val toolbarOrientation: ToolbarOrientation = ToolbarOrientation.HORIZONTAL,
