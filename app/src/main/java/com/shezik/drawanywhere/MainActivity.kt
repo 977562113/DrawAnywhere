@@ -19,6 +19,7 @@ package com.shezik.drawanywhere
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
 import androidx.core.net.toUri
 
@@ -33,7 +34,11 @@ class MainActivity : Activity() {
                 return
             }
             val intent = Intent(this@MainActivity, MainService::class.java)
-            startForegroundService(intent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(intent)
+            } else {
+                startService(intent)
+            }
             finish()
         } else {
             showOverlayPermissionDialog()

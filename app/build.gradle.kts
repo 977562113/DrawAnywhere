@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.shezik.drawanywhere"
-        minSdk = 26
+        minSdk = 24
         targetSdk = 36
         versionCode = 5
         versionName = "2.3"

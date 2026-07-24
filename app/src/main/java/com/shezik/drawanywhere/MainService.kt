@@ -53,6 +53,15 @@ class MainService : Service() {
         private const val CHANNEL_ID = "default_channel"
         var isRunning: Boolean = false
             private set
+
+        /** Returns the appropriate overlay window type for the current API level. */
+        @Suppress("DEPRECATION")
+        private val overlayWindowType: Int
+            get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                LayoutParams.TYPE_APPLICATION_OVERLAY
+            } else {
+                LayoutParams.TYPE_SYSTEM_ALERT
+            }
     }
 
     private val toolbarLifecycleOwner = ToolbarLifecycleOwner()
@@ -84,10 +93,14 @@ class MainService : Service() {
 
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         createNotificationChannel()
-        ServiceCompat.startForeground(
-            this, NOTIFICATION_ID, createNotification(),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ServiceCompat.startForeground(
+                this, NOTIFICATION_ID, createNotification(),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(NOTIFICATION_ID, createNotification())
+        }
 
         // -------- Setup native canvas --------
         canvasView = NativeDrawCanvasView(this, drawController, viewModel)
@@ -96,7 +109,7 @@ class MainService : Service() {
         val canvasParams = LayoutParams(
             LayoutParams.MATCH_PARENT,
             LayoutParams.MATCH_PARENT,
-            LayoutParams.TYPE_APPLICATION_OVERLAY,
+            overlayWindowType,
             LayoutParams.FLAG_NOT_FOCUSABLE or
                     LayoutParams.FLAG_NOT_TOUCH_MODAL or
                     LayoutParams.FLAG_LAYOUT_IN_SCREEN,
@@ -114,7 +127,7 @@ class MainService : Service() {
         val toolbarParams = LayoutParams(
             LayoutParams.WRAP_CONTENT,
             LayoutParams.WRAP_CONTENT,
-            LayoutParams.TYPE_APPLICATION_OVERLAY,
+            overlayWindowType,
             LayoutParams.FLAG_NOT_FOCUSABLE or
                     LayoutParams.FLAG_NOT_TOUCH_MODAL or
                     LayoutParams.FLAG_LAYOUT_IN_SCREEN,
@@ -129,7 +142,7 @@ class MainService : Service() {
         val dismissSize = (DismissTargetView.SIZE_DP * resources.displayMetrics.density).toInt()
         val dismissParams = LayoutParams(
             dismissSize, dismissSize,
-            LayoutParams.TYPE_APPLICATION_OVERLAY,
+            overlayWindowType,
             LayoutParams.FLAG_NOT_FOCUSABLE or
                     LayoutParams.FLAG_NOT_TOUCH_MODAL or
                     LayoutParams.FLAG_LAYOUT_IN_SCREEN,
@@ -236,12 +249,14 @@ class MainService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     private fun createNotificationChannel() {
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            getString(R.string.app_name),
-            NotificationManager.IMPORTANCE_LOW
-        )
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                getString(R.string.app_name),
+                NotificationManager.IMPORTANCE_LOW
+            )
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
     }
 
     private fun createNotification(): Notification =

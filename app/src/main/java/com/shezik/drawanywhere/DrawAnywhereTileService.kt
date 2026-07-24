@@ -32,7 +32,11 @@ class DrawAnywhereTileService: TileService(){
 
                 return
             }
-            startForegroundService(serviceIntent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent)
+            } else {
+                startService(serviceIntent)
+            }
             qsTile.state = Tile.STATE_ACTIVE
         }
 
